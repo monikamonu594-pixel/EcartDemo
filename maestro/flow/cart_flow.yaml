@@ -1,0 +1,33 @@
+appId: com.ecartdemo
+---
+- launchApp
+
+# --- LANGUAGE CHANGE FLOW ---
+- tapOn: "settings_icon"         
+- assertVisible: "language_option_en"  
+- assertVisible: "language_option_ar"
+
+# Change language to Arabic
+- tapOn: "language_option_ar"
+
+# Close modal
+- tapOn: "settings_close_button"
+
+# Ensure Home title changed (Arabic)
+- assertVisible: "الرئيسية"
+
+# --- EXISTING CART FLOW ---
+- assertVisible: "product_4_add_button"
+
+- tapOn: "product_4_add_button"
+
+- tapOn: "cart_icon"
+
+- assertVisible: "cart_item_delete_4"
+
+- tapOn: "cart_item_delete_4"
+
+- tapOn: "back_to_home_button"
+
+# Validate Home screen visible again
+- assertVisible: "الرئيسية"
